@@ -45,10 +45,10 @@ export function ContactForm() {
     <form onSubmit={onSubmit} className="card relative p-6 md:p-8" noValidate>
       {status && (
         <div
-          className={`mb-5 rounded-lg border px-4 py-3 text-sm ${
+          className={`mb-5 rounded-xl border px-4 py-3 text-sm ${
             status.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-red-200 bg-red-50 text-red-800"
+              ? "border-lime/30 bg-lime/10 text-lime"
+              : "border-red-400/30 bg-red-500/10 text-red-200"
           }`}
         >
           {status.message}

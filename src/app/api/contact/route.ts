@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-export const runtime = "nodejs";
-
 function clean(value: FormDataEntryValue | null, max: number) {
   return String(value ?? "")
     .replace(/[\r\n\t]+/g, " ")
