@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" fill="none">
+  <defs>
+    <linearGradient id="lf" x1="10" y1="110" x2="110" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="lt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 12) scale(1.5)">
+    <path d="M12 52 L32 11 L52 52" stroke="url(#lf)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="32" cy="38" rx="25" ry="8.5" transform="rotate(-18 32 38)" stroke="url(#lf)" stroke-width="3"/>
+    <circle cx="32" cy="11" r="5" fill="#22d3ee"/><circle cx="12" cy="52" r="4" fill="#3b82f6"/><circle cx="52" cy="52" r="4" fill="#a855f7"/><circle cx="54.5" cy="29.5" r="2.6" fill="#e6ebff"/>
+  </g>
+  <text x="120" y="68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5" textLength="260" lengthAdjust="spacingAndGlyphs" fill="#e6ebff">Ast<tspan fill="url(#lt)">Innov</tspan></text>
+  <text x="122" y="95" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.2" font-weight="600" letter-spacing="2" textLength="388" lengthAdjust="spacingAndGlyphs" fill="#9aa6c7">APPLIED SCIENCES &amp; TECHNOLOGICAL INNOVATIONS</text>
+</svg>
