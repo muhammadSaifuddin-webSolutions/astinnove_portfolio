@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --midnight: #0b0b0c;
-  --lime: #c8f432;
+  --bg: #f3f3f4;
+  --paper: #ffffff;
+  --ink: #141416;
+  --muted: #6d6d73;
+  --line: rgba(20, 20, 22, 0.08);
+  --accent: #ff3b2f;
+  --accent-soft: #ff6a4d;
+  --dark: #111113;
+  --card: #ffffff;
+  --midnight: #111113;
+  --lime: #ff3b2f;
   --white: #ffffff;
-  --muted: #9a9aa0;
-  --line: rgba(255, 255, 255, 0.1);
-  --card: #141416;
-  --ink: #ffffff;
-  --paper: #0b0b0c;
-  --teal: #c8f432;
+  --teal: #ff3b2f;
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-dark: var(--dark);
+  --color-card: var(--card);
   --color-midnight: var(--midnight);
   --color-lime: var(--lime);
   --color-white: var(--white);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-card: var(--card);
-  --color-ink: var(--ink);
-  --color-paper: var(--paper);
   --color-teal: var(--teal);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-instrument);
+  --font-serif: var(--font-inter);
 }
 
 html {
@@ -31,9 +38,14 @@ html {
 }
 
 body {
-  background: var(--midnight);
-  color: var(--white);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-inter), "Segoe UI", sans-serif;
+}
+
+.wrap {
+  width: min(1360px, calc(100% - 12px));
+  margin-inline: auto;
 }
 
 .btn {
@@ -42,56 +54,65 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 999px;
-  padding: 0.85rem 1.4rem;
-  font-size: 0.95rem;
+  padding: 0.85rem 1.35rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: var(--lime);
-  color: #0b0b0c;
+  background: #17171a;
+  color: white;
+  box-shadow: 0 10px 24px rgba(17, 17, 19, 0.16);
 }
 
 .btn-primary:hover {
-  background: #d6ff4d;
+  background: #000;
 }
 
 .btn-secondary {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(20, 20, 22, 0.08);
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(17, 17, 19, 0.06);
+}
+
+.btn-accent {
+  background: var(--accent);
   color: white;
 }
 
-.btn-secondary:hover {
-  border-color: var(--lime);
-  color: var(--lime);
-}
-
 .btn-light {
-  background: var(--lime);
-  color: #0b0b0c;
-}
-
-.btn-light:hover {
-  background: #d6ff4d;
+  background: white;
+  color: var(--ink);
 }
 
 .card {
   border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 1.25rem;
-  padding: 1.6rem;
+  background: var(--paper);
+  border-radius: 1.6rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(17, 17, 19, 0.04);
 }
 
-.eyebrow {
-  display: block;
-  margin-bottom: 0.75rem;
-  color: var(--lime);
-  font-size: 0.75rem;
+.eyebrow,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid rgba(20, 20, 22, 0.08);
+  border-radius: 999px;
+  background: white;
+  padding: 0.38rem 0.75rem;
+  color: var(--accent);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .icon-wrap {
@@ -100,53 +121,45 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   margin-bottom: 1.1rem;
-  border-radius: 0.85rem;
-  background: rgba(200, 244, 50, 0.12);
-  color: var(--lime);
+  border-radius: 0.9rem;
+  background: rgba(255, 59, 47, 0.1);
+  color: var(--accent);
 }
 
-.hero-section {
-  background:
-    radial-gradient(ellipse at 78% 42%, rgba(200, 244, 50, 0.16), transparent 42%),
-    linear-gradient(180deg, #101012 0%, #0b0b0c 100%);
-  box-shadow: inset 0 1px 0 rgba(200, 244, 50, 0.18), inset 0 -1px 0 rgba(200, 244, 50, 0.12);
-}
-
-.hero-glow {
-  pointer-events: none;
-  position: absolute;
-  left: 72%;
-  top: 42%;
-  width: min(620px, 80vw);
-  height: 320px;
-  transform: translate(-50%, -30%);
-  background: radial-gradient(ellipse at center, rgba(200, 244, 50, 0.38), rgba(200, 244, 50, 0.1) 42%, transparent 72%);
-  filter: blur(12px);
-}
-
-.hero-image-frame {
+.hero-shell {
   position: relative;
   overflow: hidden;
-  min-height: 280px;
-  border: 1px solid rgba(200, 244, 50, 0.35);
-  border-radius: 1.6rem;
-  background: #101012;
-  box-shadow: 0 0 0 1px rgba(200, 244, 50, 0.08), 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 48px rgba(200, 244, 50, 0.16);
+  min-height: min(86vh, 760px);
+  border-radius: 2rem;
+  background: #ececef;
 }
 
-.hero-image-frame img {
-  display: block;
-  aspect-ratio: 4 / 3;
+.hero-shell img.hero-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: right center;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
 }
 
 .field label {
   display: block;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -154,11 +167,12 @@ body {
 .field select,
 .field textarea {
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
-  background: #0f0f10;
-  padding: 0.85rem 0.95rem;
-  color: white;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 20, 22, 0.12);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.7rem 0;
+  color: var(--ink);
   font: inherit;
 }
 
@@ -166,12 +180,11 @@ body {
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--lime);
-  box-shadow: 0 0 0 3px rgba(200, 244, 50, 0.16);
+  border-color: var(--accent);
 }
 
 .field textarea {
-  min-height: 150px;
+  min-height: 90px;
   resize: vertical;
 }
 
@@ -183,4 +196,26 @@ body {
 .btn:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+
+.marquee {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.giant-word {
+  font-size: clamp(4.5rem, 18vw, 13rem);
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  font-weight: 700;
+  color: rgba(20, 20, 22, 0.08);
+  text-align: center;
+  user-select: none;
 }

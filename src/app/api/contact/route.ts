@@ -23,9 +23,13 @@ export async function POST(request: Request) {
 
   const name = clean(form.get("name"), 100);
   const email = clean(form.get("email"), 150);
+  const phone = clean(form.get("phone"), 40);
   const organization = clean(form.get("organization"), 150);
   const inquiry = clean(form.get("inquiry"), 100);
   const subject = clean(form.get("subject"), 200);
+  const attachment = form.get("attachment");
+  const attachmentName =
+    attachment instanceof File && attachment.name ? clean(attachment.name, 180) : "";
   const message = String(form.get("message") ?? "")
     .replace(/<[^>]*>/g, "")
     .trim()
@@ -72,9 +76,11 @@ export async function POST(request: Request) {
       "-".repeat(50),
       `Name:          ${name}`,
       `Email:         ${email}`,
+      `Phone:         ${phone || "-"}`,
       `Organization:  ${organization || "-"}`,
       `Inquiry Type:  ${inquiry}`,
       `Subject:       ${subject}`,
+      `Attachment:    ${attachmentName || "-"}`,
       "-".repeat(50),
       "",
       message,

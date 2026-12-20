@@ -11,30 +11,32 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-midnight/80 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] w-[min(1180px,92%)] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 px-1.5 pt-3">
+      <div className="mx-auto grid h-[68px] w-[min(1360px,100%)] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-black/5 bg-white/90 px-4 shadow-[0_10px_30px_rgba(17,17,19,0.06)] backdrop-blur-md md:px-5 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex">
-          {nav.filter((item) => item.href !== "/contact").map((item) => {
+        <nav className="hidden items-center justify-center gap-6 lg:flex">
+          {nav.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[0.92rem] font-medium transition-colors ${active ? "text-white" : "text-white/60 hover:text-white"}`}
+                className={`text-[0.92rem] font-medium transition-colors ${
+                  active ? "text-accent" : "text-ink/70 hover:text-ink"
+                }`}
               >
                 {item.label}
               </Link>
             );
           })}
         </nav>
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center justify-end gap-3 lg:flex">
           <Link href="/contact" className="btn btn-primary px-5 py-2.5">
-            Contact Us
+            Start a Project
           </Link>
         </div>
         <button
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-black/10 text-ink lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -43,19 +45,31 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-white/10 bg-midnight px-[4%] py-4 lg:hidden">
+        <nav className="mx-auto mt-2 w-[min(1360px,100%)] rounded-3xl border border-black/5 bg-white px-4 py-4 shadow-lg lg:hidden">
           <ul className="flex flex-col gap-1">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-xl px-3 py-3 text-[0.98rem] ${pathname === item.href ? "bg-white/10 text-white" : "text-white/70"}`}
+                  className={`block rounded-xl px-3 py-3 text-[0.98rem] ${
+                    pathname === item.href ? "bg-black/5 text-accent" : "text-ink/70"
+                  }`}
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/research" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-ink/70">
+                Research & R&D
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full">
+                Start a Project
+              </Link>
+            </li>
           </ul>
         </nav>
       )}

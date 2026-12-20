@@ -69,80 +69,70 @@ export default function ResearchPage() {
           { title: "Technology Development", text: "Prototypes and proof-of-concepts that move ideas into usable systems." },
           { title: "Collaborations", text: "Joint work with universities, industry, institutes and the public sector." },
         ]}
-        imageSrc="/assets/heroes/research.jpg"
-        imageAlt="Researcher reviewing a robotics prototype in a lab"
       />
 
-      <section className="py-20">
-        <div className="mx-auto w-[min(1180px,92%)]">
-          <div className="mb-12 text-center">
-            <p className="eyebrow">What We Undertake</p>
-            <h2 className="font-serif text-4xl tracking-tight text-white md:text-5xl">Research & Innovation Activities</h2>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {activities.map((item) => (
-              <article key={item.title} className="card">
-                <div className="icon-wrap"><item.icon /></div>
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-white/55">{item.text}</p>
-              </article>
-            ))}
-          </div>
+      <section className="wrap py-20">
+        <div className="mb-12 text-center">
+          <p className="badge mx-auto">What We Undertake</p>
+          <h2 className="section-title">Research & Innovation Activities</h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {activities.map((item) => (
+            <article key={item.title} className="card">
+              <div className="icon-wrap"><item.icon /></div>
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-muted">{item.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="border-y border-white/10 py-20">
-        <div className="mx-auto w-[min(1180px,92%)]">
-          <div className="mb-12 text-center">
-            <p className="eyebrow">Focus Areas</p>
-            <h2 className="font-serif text-4xl tracking-tight text-white md:text-5xl">Our Research Domains</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {domains.map((item) => (
-              <article key={item.title} className="card">
-                <div className="icon-wrap"><item.icon /></div>
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-white/55">{item.text}</p>
-              </article>
-            ))}
-          </div>
+      <section className="wrap py-10">
+        <div className="mb-12 text-center">
+          <p className="badge mx-auto">Focus Areas</p>
+          <h2 className="section-title">Our Research Domains</h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {domains.map((item) => (
+            <article key={item.title} className="card">
+              <div className="icon-wrap"><item.icon /></div>
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-muted">{item.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section id="collaborate" className="scroll-mt-28 py-20">
-        <div className="mx-auto grid w-[min(1180px,92%)] gap-12 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow">Collaborations</p>
-            <h2 className="font-serif text-4xl tracking-tight text-white md:text-5xl">
-              Bridging research <span className="italic text-lime">and practice</span>
-            </h2>
-            <p className="mt-5 leading-8 text-white/60">
-              We believe meaningful technological progress comes through collaboration. We build strong connections with universities, research institutions, industry partners, and public and private sector organizations.
-            </p>
-            <ul className="mt-6 space-y-3 text-white/105">
-              {[
-                "Joint research projects & publications",
-                "Industry–academia partnerships",
-                "Student internships & research supervision",
-                "Technology transfer & commercialization",
-                "Government & public-sector innovation programs",
-              ].map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/contact" className="btn btn-primary mt-8">Propose a Collaboration</Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {partners.map((partner) => (
-              <article key={partner.title} className="card text-center">
-                <div className="icon-wrap mx-auto"><partner.icon /></div>
-                <h3 className="font-semibold text-white">{partner.title}</h3>
-              </article>
+      <section id="collaborate" className="wrap grid scroll-mt-28 gap-12 py-20 lg:grid-cols-2">
+        <div>
+          <p className="badge">Collaborations</p>
+          <h2 className="section-title text-[2.6rem]">Bridging research and practice</h2>
+          <p className="mt-5 leading-8 text-muted">
+            We believe meaningful technological progress comes through collaboration. We build strong connections with universities, research institutions, industry partners, and public and private sector organizations.
+          </p>
+          <ul className="mt-6 space-y-3 text-ink/75">
+            {[
+              "Joint research projects & publications",
+              "Industry–academia partnerships",
+              "Student internships & research supervision",
+              "Technology transfer & commercialization",
+              "Government & public-sector innovation programs",
+            ].map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link href="/contact" className="btn btn-primary mt-8">Propose a Collaboration</Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {partners.map((partner) => (
+            <article key={partner.title} className="card text-center">
+              <div className="icon-wrap mx-auto"><partner.icon /></div>
+              <h3 className="font-semibold">{partner.title}</h3>
+            </article>
+          ))}
         </div>
       </section>
 

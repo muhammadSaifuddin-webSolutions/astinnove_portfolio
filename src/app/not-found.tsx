@@ -25,8 +25,6 @@ export default function NotFound() {
           { title: "Services", text: "Browse AI, software, automation, vision, data and robotics work." },
           { title: "Contact", text: "Reach the team if you need help finding the right page." },
         ]}
-        imageSrc="/assets/heroes/not-found.jpg"
-        imageAlt="A glowing lime path fading into a dark digital space"
       />
     </main>
   );

@@ -45,7 +45,6 @@ export function PageHero({
   eyebrow,
   title,
   highlight,
-  highlightBlock = false,
   text,
   primaryHref,
   primaryLabel,
@@ -54,8 +53,6 @@ export function PageHero({
   leftStats = [],
   rightStats = [],
   cards = [],
-  imageSrc,
-  imageAlt,
 }: {
   crumb?: string;
   eyebrow?: string;
@@ -74,35 +71,27 @@ export function PageHero({
   imageAlt?: string;
 }) {
   const stats = [...leftStats, ...rightStats].slice(0, 4);
-  const hasImage = Boolean(imageSrc);
 
   return (
-    <section className="hero-section relative overflow-hidden border-b border-lime/20">
-      <div className="hero-glow" />
-      <div className={`relative mx-auto grid w-[min(1180px,92%)] items-center gap-10 py-16 lg:py-20 ${hasImage ? "lg:grid-cols-[1.05fr_0.95fr] lg:gap-14" : ""}`}>
-        <div className="text-left">
+    <section className="px-1.5 pt-4">
+      <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/35 to-white/10" />
+        <div className="relative max-w-3xl">
           {crumb ? (
-            <p className="mb-5 text-sm text-white/45">
-              <Link href="/" className="text-lime hover:underline">Home</Link>
+            <p className="mb-4 text-sm text-ink/50">
+              <Link href="/" className="text-accent hover:underline">Home</Link>
               <span className="mx-2">/</span>
               {crumb}
             </p>
           ) : null}
-          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-          <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-white md:text-6xl">
+          {eyebrow ? <p className="badge">{eyebrow}</p> : null}
+          <h1 className="section-title">
             {title}
-            {highlight ? (
-              highlightBlock ? (
-                <span className="mt-1 block italic text-lime">{highlight}</span>
-              ) : (
-                <>
-                  {" "}
-                  <span className="italic text-lime">{highlight}</span>
-                </>
-              )
-            ) : null}
+            {highlight ? <span className="block text-ink/80">{highlight}</span> : null}
           </h1>
-          <p className={`mt-6 text-base leading-8 text-white/60 md:text-lg ${hasImage ? "max-w-xl" : "max-w-2xl"}`}>{text}</p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink/65">{text}</p>
           {(primaryHref || secondaryHref) && (
             <div className="mt-8 flex flex-wrap gap-3">
               {primaryHref && primaryLabel ? (
@@ -117,32 +106,21 @@ export function PageHero({
             <dl className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
               {stats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="font-serif text-3xl text-white">{stat.value}</dt>
-                  <dd className="mt-1 text-xs text-white/45">{stat.label}</dd>
+                  <dt className="text-2xl font-semibold text-ink">{stat.value}</dt>
+                  <dd className="mt-1 text-xs text-muted">{stat.label}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
         </div>
-
-        {hasImage ? (
-          <div className="hero-image-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageSrc} alt={imageAlt ?? ""} className="h-full w-full object-cover" />
-          </div>
-        ) : null}
       </div>
-
       {cards.length > 0 ? (
-        <div className="relative mx-auto grid w-[min(1180px,92%)] gap-4 pb-16 md:grid-cols-3">
-          {cards.map((card, i) => (
-            <article
-              key={card.title}
-              className={`card ${i === 1 ? "md:-translate-y-3 md:border-lime/30" : ""}`}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">Focus</p>
-              <h2 className="mt-3 text-lg font-semibold text-white">{card.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-white/55">{card.text}</p>
+        <div className="wrap mt-4 grid gap-4 md:grid-cols-3">
+          {cards.map((card) => (
+            <article key={card.title} className="card">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Focus</p>
+              <h2 className="mt-3 text-lg font-semibold text-ink">{card.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">{card.text}</p>
             </article>
           ))}
         </div>
