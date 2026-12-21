@@ -211,18 +211,19 @@ body {
   cursor: wait;
 }
 
-.marquee {
+.sector-marquee {
   display: flex;
-  gap: 3rem;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: sector-marquee 36s linear infinite;
 }
 
-.marquee-cards {
+.sector-marquee-sequence {
+  display: flex;
   gap: 1.25rem;
+  padding-right: 1.25rem;
 }
 
-@keyframes marquee {
+@keyframes sector-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }

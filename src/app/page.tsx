@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqList } from "@/components/home/FaqList";
+import { SectorMarquee } from "@/components/home/SectorMarquee";
 import { ServiceAccordion } from "@/components/home/ServiceAccordion";
 import { TestimonialSlider } from "@/components/home/TestimonialSlider";
-import { IconBriefcase, IconBuilding, IconCap, IconCheck, IconLandmark } from "@/components/Icons";
-import { processSteps, sectors, site } from "@/lib/site";
-
-const sectorIcons = {
-  Academia: IconCap,
-  Industry: IconBuilding,
-  Businesses: IconBriefcase,
-  Government: IconLandmark,
-} as const;
+import { IconCheck } from "@/components/Icons";
+import { processSteps, site } from "@/lib/site";
 
 const features = [
   { title: "Outcome over Output", text: "We measure what matters: accuracy, latency, safety, and cost — then ship every sprint against those numbers." },
@@ -120,20 +114,7 @@ export default function HomePage() {
             We undertake research initiatives, technology development, innovative projects and customized solutions for:
           </p>
         </div>
-        <div className="marquee marquee-cards px-2">
-          {[...sectors, ...sectors].map((sector, i) => {
-            const Icon = sectorIcons[sector.title];
-            return (
-              <article key={`${sector.title}-${i}`} className="card flex w-[250px] shrink-0 flex-col items-center px-6 py-8 text-center md:w-[280px]">
-                <div className="icon-wrap">
-                  <Icon />
-                </div>
-                <h3 className="text-xl font-semibold">{sector.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{sector.text}</p>
-              </article>
-            );
-          })}
-        </div>
+        <SectorMarquee />
       </section>
 
       <section id="services" className="wrap grid gap-10 py-20 lg:grid-cols-[0.85fr_1.15fr]">
