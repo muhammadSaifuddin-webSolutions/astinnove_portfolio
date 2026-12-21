@@ -73,7 +73,7 @@ export function PageHero({
   const stats = [...leftStats, ...rightStats].slice(0, 4);
 
   return (
-    <section className="px-1.5 pt-4">
+    <section className="pt-4">
       <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />

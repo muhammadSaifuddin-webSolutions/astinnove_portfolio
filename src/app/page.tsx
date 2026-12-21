@@ -4,7 +4,7 @@ import { FaqList } from "@/components/home/FaqList";
 import { ServiceAccordion } from "@/components/home/ServiceAccordion";
 import { TestimonialSlider } from "@/components/home/TestimonialSlider";
 import { IconBriefcase, IconBuilding, IconCap, IconCheck, IconLandmark } from "@/components/Icons";
-import { awards, pricingPlans, processSteps, sectors, site, team } from "@/lib/site";
+import { processSteps, sectors, site } from "@/lib/site";
 
 const sectorIcons = {
   Academia: IconCap,
@@ -32,7 +32,7 @@ const reasons = [
 export default function HomePage() {
   return (
     <main className="pb-10">
-      <section className="px-1.5 pt-4">
+      <section className="pt-4">
         <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />
@@ -225,85 +225,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-1.5 py-10">
-        <div className="wrap overflow-hidden rounded-[2rem] bg-dark px-4 py-12 text-white md:px-6">
-          <div className="text-center">
-            <p className="badge border-white/10 bg-white/5">• Team Members</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">The Squad Shipping<br />Your AI</h2>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {team.map((member) => (
-              <article key={member.role} className={`overflow-hidden rounded-[1.5rem] bg-white/5 ${"featured" in member && member.featured ? "lg:row-span-2" : ""}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={member.image} alt="" className={`w-full object-cover ${"featured" in member && member.featured ? "h-72" : "h-44"}`} />
-                <div className="p-4">
-                  <h3 className="font-semibold">{member.role}</h3>
-                  <p className="mt-1 text-sm text-white/55">{member.focus}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-1.5 py-10">
-        <div className="wrap overflow-hidden rounded-[2rem] bg-dark px-4 py-12 text-white md:px-6">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <p className="badge border-white/10 bg-white/5">• Awards</p>
-              <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Human-centered AI, built for production</h2>
-            </div>
-            <div>
-              <p className="text-sm leading-7 text-white/60">
-                We design and ship production AI that people trust. Clear UX, measurable quality, and decisions your stakeholders can stand behind.
-              </p>
-              <p className="mt-8 text-7xl font-semibold tracking-tight">6.0</p>
-              <p className="text-accent">PRACTICE AREAS</p>
-            </div>
-          </div>
-          <div className="mt-10 space-y-3">
-            {awards.map((award) => (
-              <div key={award.year} className="grid gap-3 rounded-2xl bg-white/5 px-5 py-4 md:grid-cols-3">
-                <span>{award.org}</span>
-                <span>{award.title}</span>
-                <span className="md:text-right">{award.year}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="wrap py-10">
         <TestimonialSlider />
       </section>
 
-      <section id="pricing" className="wrap py-20">
-        <div className="grid gap-5 lg:grid-cols-2">
-          {pricingPlans.map((plan) => (
-            <article
-              key={plan.name}
-              className={`rounded-[1.8rem] p-8 ${plan.featured ? "bg-dark text-white" : "bg-card text-ink shadow-sm"}`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className={`text-sm ${plan.featured ? "text-white/50" : "text-muted"}`}>{plan.name}</p>
-                  <p className="mt-3 text-5xl font-semibold tracking-tight">{plan.price}</p>
-                  <p className={`text-sm ${plan.featured ? "text-white/45" : "text-muted"}`}>{plan.period}</p>
-                </div>
-                <Link href="/contact" className={`btn ${plan.featured ? "btn-light" : "btn-primary"}`}>
-                  Get Started
-                </Link>
-              </div>
-              <p className={`mt-6 text-sm ${plan.featured ? "text-white/60" : "text-muted"}`}>{plan.detail}</p>
-              <ul className="mt-6 space-y-2 text-sm">
-                {plan.includes.map((item) => (
-                  <li key={item}>✓ {item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <div className="mt-16 text-center">
+      <section className="wrap py-20">
+        <div className="text-center">
           <p className="badge mx-auto">• FAQs</p>
           <h2 className="section-title">Frequently Asked<br />Questions</h2>
         </div>
@@ -312,7 +239,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="px-1.5 py-10">
+      <section id="contact" className="py-10">
         <div className="wrap relative overflow-hidden rounded-[2rem] px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/contact-abstract.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />

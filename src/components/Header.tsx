@@ -11,8 +11,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 px-1.5 pt-3">
-      <div className="mx-auto grid h-[68px] w-[min(1360px,100%)] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-[#e0b494] bg-[#f0c7ab]/95 px-4 shadow-[0_10px_30px_rgba(74,38,22,0.1)] backdrop-blur-md md:px-5 lg:grid-cols-[1fr_auto_1fr]">
+    <header className="sticky top-0 z-50 pt-3">
+      <div className="wrap grid h-[68px] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-[#e0b494] bg-[#f0c7ab]/95 px-4 shadow-[0_10px_30px_rgba(74,38,22,0.1)] backdrop-blur-md md:px-5 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
         <nav className="hidden items-center justify-center gap-6 lg:flex">
           {nav.map((item) => {
@@ -45,7 +45,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="mx-auto mt-2 w-[min(1360px,100%)] rounded-3xl border border-[#e0b494] bg-[#f0c7ab] px-4 py-4 shadow-lg lg:hidden">
+        <nav className="wrap mt-2 rounded-3xl border border-[#e0b494] bg-[#f0c7ab] px-4 py-4 shadow-lg lg:hidden">
           <ul className="flex flex-col gap-1">
             {nav.map((item) => (
               <li key={item.href}>

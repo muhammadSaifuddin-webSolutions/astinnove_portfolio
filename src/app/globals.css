@@ -50,8 +50,14 @@ body {
 }
 
 .wrap {
-  width: min(1360px, calc(100% - 12px));
+  width: calc(100% - 16px);
   margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    width: 80%;
+  }
 }
 
 .btn {
