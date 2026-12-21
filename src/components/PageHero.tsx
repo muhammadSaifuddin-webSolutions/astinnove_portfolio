@@ -77,7 +77,7 @@ export function PageHero({
       <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />
-        <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/35 to-white/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#f3d8c4]/90 via-[#f3d8c4]/40 to-[#f3d8c4]/10" />
         <div className="relative max-w-3xl">
           {crumb ? (
             <p className="mb-4 text-sm text-ink/50">

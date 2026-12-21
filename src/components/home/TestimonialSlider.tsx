@@ -30,7 +30,7 @@ export function TestimonialSlider() {
             </button>
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink"
+              className="grid h-10 w-10 place-items-center rounded-full bg-accent text-[#101820]"
               onClick={() => setIndex((value) => (value === testimonials.length - 1 ? 0 : value + 1))}
               aria-label="Next testimonial"
             >

@@ -11,7 +11,7 @@ export function FaqList() {
       {faqs.map((item, index) => {
         const active = open === index;
         return (
-          <article key={item.q} className="rounded-[1.4rem] border border-black/5 bg-white px-5 py-4 shadow-sm">
+          <article key={item.q} className="rounded-[1.4rem] border border-[#e4c0a6] bg-card px-5 py-4 shadow-sm">
             <button
               type="button"
               className="flex w-full items-center justify-between gap-4 text-left"
@@ -19,7 +19,7 @@ export function FaqList() {
               aria-expanded={active}
             >
               <span className="font-medium">{item.q}</span>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-dark text-white">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-[#101820]">
                 {active ? "–" : "+"}
               </span>
             </button>

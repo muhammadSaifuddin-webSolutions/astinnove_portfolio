@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-bg pb-8 pt-6">
+    <footer className="mt-auto pb-8 pt-6">
       <div className="wrap">
-        <div className="grid gap-10 rounded-[2rem] border border-black/5 bg-white px-4 py-12 md:grid-cols-2 lg:grid-cols-4 md:px-6">
+        <div className="grid gap-10 rounded-[2rem] border border-[#e4c0a6] bg-card px-4 py-12 md:grid-cols-2 lg:grid-cols-4 md:px-6">
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-7 text-muted">

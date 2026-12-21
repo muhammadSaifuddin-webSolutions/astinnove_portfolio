@@ -17,14 +17,14 @@ export function WorksSlider() {
 
   return (
     <div className="space-y-4">
-      <article className="overflow-hidden rounded-[1.8rem] bg-white shadow-[0_12px_40px_rgba(17,17,19,0.06)]">
+      <article className="overflow-hidden rounded-[1.8rem] bg-card shadow-[0_12px_40px_rgba(74,38,22,0.08)]">
         <div className="relative min-h-[280px] md:min-h-[420px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={work.image} alt={work.title} className="absolute inset-0 h-full w-full object-cover" />
           <button
             type="button"
             onClick={prev}
-            className="absolute left-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink"
+            className="absolute left-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink"
             aria-label="Previous project"
           >
             ‹
@@ -32,12 +32,12 @@ export function WorksSlider() {
           <button
             type="button"
             onClick={next}
-            className="absolute right-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink"
+            className="absolute right-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-ink"
             aria-label="Next project"
           >
             ›
           </button>
-          <span className="absolute bottom-4 right-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold">
+          <span className="absolute bottom-4 right-4 rounded-full bg-card/90 px-3 py-1 text-xs font-semibold">
             View Project ↗
           </span>
         </div>

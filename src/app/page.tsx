@@ -3,8 +3,15 @@ import { ContactForm } from "@/components/ContactForm";
 import { FaqList } from "@/components/home/FaqList";
 import { ServiceAccordion } from "@/components/home/ServiceAccordion";
 import { TestimonialSlider } from "@/components/home/TestimonialSlider";
-import { WorksSlider } from "@/components/home/WorksSlider";
+import { IconBriefcase, IconBuilding, IconCap, IconCheck, IconLandmark } from "@/components/Icons";
 import { awards, pricingPlans, processSteps, sectors, site, team } from "@/lib/site";
+
+const sectorIcons = {
+  Academia: IconCap,
+  Industry: IconBuilding,
+  Businesses: IconBriefcase,
+  Government: IconLandmark,
+} as const;
 
 const features = [
   { title: "Outcome over Output", text: "We measure what matters: accuracy, latency, safety, and cost — then ship every sprint against those numbers." },
@@ -29,7 +36,7 @@ export default function HomePage() {
         <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/35 to-white/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#f3d8c4]/90 via-[#f3d8c4]/40 to-[#f3d8c4]/10" />
           <div className="relative max-w-3xl">
             <p className="badge">✦ Research-Driven Agency</p>
             <h1 className="section-title">
@@ -44,65 +51,88 @@ export default function HomePage() {
               <Link href="/pricing" className="btn btn-secondary">View Pricing Plans</Link>
             </div>
           </div>
-          <a href="#about" className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-2xl bg-white px-5 py-2 text-xs font-medium text-ink/70">
+          <a href="#about" className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-2xl bg-card px-5 py-2 text-xs font-medium text-ink/70">
             Scroll for more ↓
           </a>
         </div>
       </section>
 
       <section id="about" className="wrap py-20">
-        <p className="badge">• About Us</p>
-        <h2 className="section-title max-w-3xl">
-          Human-Centered AI,
-          <span className="block text-ink/25">Built for Production</span>
-        </h2>
-        <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="relative min-h-[420px] overflow-hidden rounded-[1.8rem] bg-dark p-8 text-white">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/ui/globe.jpg" alt="Dotted globe representing worldwide delivery" className="absolute inset-x-0 bottom-0 h-[70%] w-full object-cover" />
-            <div className="relative">
-              <p className="text-sm text-white/60">✦ Available for worldwide projects</p>
-              <p className="mt-6 text-3xl font-semibold">Based in <span className="text-accent">{site.location}</span></p>
-              <Link href="/contact" className="btn btn-light mt-6">Start a Project</Link>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <p className="badge">Who We Are</p>
+            <h2 className="section-title max-w-xl">
+              Where research meets
+              <span className="block text-accent">real-world impact</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-muted md:text-base md:leading-8">
+              We are dedicated to advancing the fields of Computing, Information Technology, Artificial Intelligence, and Research & Development. Our focus is not only on developing new technologies but on translating research outcomes into useful products, services, and solutions.
+            </p>
+            <ul className="mt-8 space-y-4">
+              {[
+                "Research-driven technology development",
+                "Customized solutions for every sector",
+                "Bridging academia and industry",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm font-medium text-ink md:text-base">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
+                    <IconCheck className="h-3.5 w-3.5" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href="/about" className="btn btn-secondary mt-8">Learn More About Us</Link>
+          </div>
+          <article className="card relative flex min-h-[380px] items-center justify-center overflow-hidden p-8 md:min-h-[460px]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(242,114,34,0.16),transparent_62%)]" />
+            <div className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden>
+              <span className="absolute h-[78%] w-[78%] rounded-full border border-accent/10" />
+              <span className="absolute h-[62%] w-[62%] rounded-full border border-accent/10" />
+              <span className="absolute h-[46%] w-[46%] rounded-full border border-accent/10" />
+            </div>
+            <div className="relative grid h-[240px] w-[240px] place-items-center md:h-[300px] md:w-[300px]">
+              <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full drop-shadow-[0_0_18px_rgba(242,114,34,0.35)]" aria-hidden>
+                <defs>
+                  <linearGradient id="ideasImpactRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f27222" />
+                    <stop offset="55%" stopColor="#f58a45" />
+                    <stop offset="100%" stopColor="#f0c7ab" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(242,114,34,0.12)" strokeWidth="22" />
+                <circle cx="100" cy="100" r="78" fill="none" stroke="url(#ideasImpactRing)" strokeWidth="16" strokeLinecap="round" />
+              </svg>
+              <p className="relative text-center text-3xl font-semibold leading-tight md:text-4xl">
+                Ideas
+                <span className="mt-1 block text-accent">→ Impact</span>
+              </p>
             </div>
           </article>
-          <div className="grid gap-5">
-            <article className="card">
-              <p className="text-lg leading-8 text-ink/80">
-                Trusted by partners across academia, industry, business and government — shipping AI from idea to production.
-              </p>
-            </article>
-            <article className="card flex items-end justify-between gap-4">
-              <div>
-                <p className="text-sm text-muted">Practice areas</p>
-                <p className="mt-2 text-5xl font-semibold tracking-tight text-ink/15">6+</p>
-              </div>
-              <div className="text-right">
-                <p className="font-semibold">AstInnov</p>
-                <p className="text-accent">★★★★★</p>
-              </div>
-            </article>
-            <article className="card grid grid-cols-[96px_1fr] gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/ui/portrait-orange.jpg" alt="" className="h-24 w-24 rounded-2xl object-cover" />
-              <div>
-                <p className="text-sm leading-6 text-ink/75">Good AI feels obvious — because the hard work is hidden.</p>
-                <p className="mt-3 text-sm font-semibold">Research Lead</p>
-                <p className="text-xs text-muted">AstInnov</p>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
-      <section className="overflow-hidden border-y border-black/5 py-8">
-        <div className="wrap mb-4 flex items-center justify-between text-sm text-muted">
-          <span>Trusted across<br />partners and sectors</span>
+      <section className="overflow-hidden py-20">
+        <div className="wrap mb-12 text-center">
+          <p className="badge mx-auto">Who We Serve</p>
+          <h2 className="section-title">Solutions for Every Sector</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted md:text-base">
+            We undertake research initiatives, technology development, innovative projects and customized solutions for:
+          </p>
         </div>
-        <div className="marquee px-2 text-2xl font-semibold tracking-tight text-ink/25">
-          {[...sectors, ...sectors, ...sectors, ...sectors].map((sector, i) => (
-            <span key={`${sector.title}-${i}`}>{sector.title}</span>
-          ))}
+        <div className="marquee marquee-cards px-2">
+          {[...sectors, ...sectors].map((sector, i) => {
+            const Icon = sectorIcons[sector.title];
+            return (
+              <article key={`${sector.title}-${i}`} className="card flex w-[250px] shrink-0 flex-col items-center px-6 py-8 text-center md:w-[280px]">
+                <div className="icon-wrap">
+                  <Icon />
+                </div>
+                <h3 className="text-xl font-semibold">{sector.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{sector.text}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -113,13 +143,14 @@ export default function HomePage() {
           <p className="mt-5 max-w-md text-sm leading-7 text-muted">
             We turn ambiguous AI ideas into production features your users trust — combining strategy, design, engineering, and rigorous evaluation.
           </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/ui/globe.jpg"
+            alt="Dotted globe representing worldwide AI and technology services"
+            className="mt-8 h-[260px] w-full max-w-md rounded-[1.6rem] object-cover md:h-[320px]"
+          />
         </div>
         <ServiceAccordion />
-      </section>
-
-      <section id="works" className="wrap py-10">
-        <p className="badge">• Featured Works</p>
-        <WorksSlider />
       </section>
 
       <section id="process" className="wrap py-20">
@@ -129,8 +160,8 @@ export default function HomePage() {
             <h2 className="section-title">From Idea<br />to Production</h2>
           </div>
           <div className="flex gap-2">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-white">‹</span>
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-dark text-white">›</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-card">‹</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-btn-ink">›</span>
           </div>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
@@ -173,7 +204,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div className="mx-auto grid h-28 w-28 place-items-center rounded-[1.6rem] bg-accent text-center text-sm font-semibold text-white shadow-[0_20px_40px_rgba(255,59,47,0.28)]">
+          <div className="mx-auto grid h-28 w-28 place-items-center rounded-[1.6rem] bg-accent text-center text-sm font-semibold text-[#101820] shadow-[0_20px_40px_rgba(242,114,34,0.28)]">
             AstInnov
           </div>
           <div className="space-y-4">
@@ -251,7 +282,7 @@ export default function HomePage() {
           {pricingPlans.map((plan) => (
             <article
               key={plan.name}
-              className={`rounded-[1.8rem] p-8 ${plan.featured ? "bg-dark text-white" : "bg-white text-ink shadow-sm"}`}
+              className={`rounded-[1.8rem] p-8 ${plan.featured ? "bg-dark text-white" : "bg-card text-ink shadow-sm"}`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -285,7 +316,7 @@ export default function HomePage() {
         <div className="wrap relative overflow-hidden rounded-[2rem] px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/contact-abstract.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-white/20" />
+          <div className="absolute inset-0 bg-[#f3d8c4]/35" />
           <div className="relative grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="badge">• Contact</p>

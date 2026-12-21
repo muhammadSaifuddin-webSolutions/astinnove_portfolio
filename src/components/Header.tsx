@@ -12,7 +12,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 px-1.5 pt-3">
-      <div className="mx-auto grid h-[68px] w-[min(1360px,100%)] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-black/5 bg-white/90 px-4 shadow-[0_10px_30px_rgba(17,17,19,0.06)] backdrop-blur-md md:px-5 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-[68px] w-[min(1360px,100%)] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-[#e0b494] bg-[#f0c7ab]/95 px-4 shadow-[0_10px_30px_rgba(74,38,22,0.1)] backdrop-blur-md md:px-5 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
         <nav className="hidden items-center justify-center gap-6 lg:flex">
           {nav.map((item) => {
@@ -36,7 +36,7 @@ export function Header() {
           </Link>
         </div>
         <button
-          className="grid h-10 w-10 place-items-center rounded-full border border-black/10 text-ink lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-[#e4c0a6] text-ink lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -45,7 +45,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="mx-auto mt-2 w-[min(1360px,100%)] rounded-3xl border border-black/5 bg-white px-4 py-4 shadow-lg lg:hidden">
+        <nav className="mx-auto mt-2 w-[min(1360px,100%)] rounded-3xl border border-[#e0b494] bg-[#f0c7ab] px-4 py-4 shadow-lg lg:hidden">
           <ul className="flex flex-col gap-1">
             {nav.map((item) => (
               <li key={item.href}>
@@ -53,7 +53,7 @@ export function Header() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={`block rounded-xl px-3 py-3 text-[0.98rem] ${
-                    pathname === item.href ? "bg-black/5 text-accent" : "text-ink/70"
+                    pathname === item.href ? "bg-accent/15 text-accent" : "text-ink/70"
                   }`}
                 >
                   {item.label}

@@ -27,7 +27,7 @@ export default function PricingPage() {
         {pricingPlans.map((plan) => (
           <article
             key={plan.name}
-            className={`rounded-[1.8rem] p-8 ${plan.featured ? "bg-dark text-white" : "bg-white text-ink shadow-sm"}`}
+            className={`rounded-[1.8rem] p-8 ${plan.featured ? "bg-dark text-white" : "bg-card text-ink shadow-sm"}`}
           >
             <p className={`text-sm ${plan.featured ? "text-white/50" : "text-muted"}`}>{plan.audience}</p>
             <h2 className="mt-2 text-3xl font-semibold">{plan.name}</h2>
