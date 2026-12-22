@@ -22,6 +22,5 @@ Copy `.env.example` to `.env.local` and set `SMTP_PASS` to the mailbox password 
 - `/about` About
 - `/services` Services
 - `/works` Works
-- `/pricing` Pricing
 - `/research` Research & R&D
 - `/contact` Contact

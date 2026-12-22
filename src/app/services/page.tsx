@@ -6,7 +6,7 @@ import { processSteps, services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "AI systems, software development, intelligent automation, computer vision, machine learning and robotics.",
+  description: "AI systems, software development, intelligent automation, computer vision and machine learning.",
 };
 
 export default function ServicesPage() {
@@ -22,7 +22,7 @@ export default function ServicesPage() {
         secondaryHref="/research"
         secondaryLabel="See Our Research"
         leftStats={[
-          { value: "6", label: "Practice Areas" },
+          { value: "5", label: "Practice Areas" },
           { value: "AI", label: "Powered Systems" },
         ]}
         rightStats={[
@@ -32,7 +32,7 @@ export default function ServicesPage() {
         cards={[
           { title: "AI & Software", text: "Intelligent systems, web, mobile and enterprise applications." },
           { title: "Vision & Data", text: "Computer vision, machine learning and data-driven products." },
-          { title: "Automation & Robotics", text: "Smart workflows, robotics and emerging computing." },
+          { title: "Automation", text: "Smart workflows that reduce manual effort and keep operations moving." },
         ]}
       />
 

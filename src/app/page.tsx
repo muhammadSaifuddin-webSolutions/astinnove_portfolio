@@ -42,7 +42,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/services" className="btn btn-primary">Explore Services</Link>
-              <Link href="/pricing" className="btn btn-secondary">View Pricing Plans</Link>
+              <Link href="/contact" className="btn btn-secondary">Contact Us</Link>
             </div>
           </div>
           <a href="#about" className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-t-2xl bg-card px-5 py-2 text-xs font-medium text-ink/70">

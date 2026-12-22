@@ -203,5 +203,4 @@ export const serviceIcons = {
   automation: IconGear,
   vision: IconEye,
   ml: IconChart,
-  robotics: IconBot,
 } as const;

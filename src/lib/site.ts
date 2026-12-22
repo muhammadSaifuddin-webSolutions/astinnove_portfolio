@@ -17,7 +17,6 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/works", label: "Works" },
-  { href: "/pricing", label: "Pricing" },
 ] as const;
 
 export const services = [
@@ -79,18 +78,6 @@ export const services = [
       "Data engineering & pipelines",
       "Analytics dashboards",
       "Model deployment (MLOps)",
-    ],
-  },
-  {
-    id: "robotics",
-    title: "Robotics & Emerging Computing",
-    summary: "Exploring robotics and next-generation computing for the future.",
-    detail: "Exploring the frontier of computing with robotics and next-generation technologies.",
-    items: [
-      "Robotics prototyping",
-      "IoT & embedded systems",
-      "Edge AI",
-      "Emerging tech exploration",
     ],
   },
 ] as const;
@@ -177,39 +164,6 @@ export const faqs = [
   {
     q: "Are model/API costs included in pricing?",
     a: "Project fees cover research, design, and engineering. Third-party model, hosting, and API usage are estimated up front and billed separately unless agreed otherwise.",
-  },
-] as const;
-
-export const pricingPlans = [
-  {
-    name: "Starter Plan",
-    audience: "For startups",
-    price: "Custom",
-    period: "/ project",
-    featured: false,
-    includes: [
-      "Discovery workshop",
-      "Opportunity brief",
-      "Clickable UX",
-      "1 data source & 1 integration",
-    ],
-    detail:
-      "Prove value in two weeks with a clickable UX, tech spike, and a clear go/no-go roadmap.",
-  },
-  {
-    name: "Enterprise Plan",
-    audience: "For organizations",
-    price: "Custom",
-    period: "/ year",
-    featured: true,
-    includes: [
-      "Everything in Starter",
-      "CI/CD, tracing, alerts, guardrails",
-      "Full eval dashboard",
-      "3 data sources & 3 integrations",
-    ],
-    detail:
-      "Compliance-ready delivery for complex orgs — multi-env releases, eval dashboards, and change management.",
   },
 ] as const;
 

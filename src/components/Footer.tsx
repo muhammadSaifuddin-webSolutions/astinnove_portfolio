@@ -20,7 +20,6 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-accent">About Us</Link></li>
               <li><Link href="/research" className="hover:text-accent">Research & R&D</Link></li>
               <li><Link href="/works" className="hover:text-accent">Works</Link></li>
-              <li><Link href="/pricing" className="hover:text-accent">Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
             </ul>
           </div>
