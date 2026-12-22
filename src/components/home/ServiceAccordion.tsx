@@ -15,7 +15,7 @@ export function ServiceAccordion() {
           <article
             key={service.id}
             className={`overflow-hidden rounded-[1.6rem] border transition ${
-              active ? "border-transparent bg-accent text-[#101820] shadow-xl" : "border-[#e4c0a6] bg-card text-ink"
+              active ? "border-transparent bg-accent text-[#101820] shadow-xl" : "border-black/10 bg-card text-ink"
             }`}
           >
             <button
@@ -32,7 +32,7 @@ export function ServiceAccordion() {
                 <p className="max-w-xl text-sm leading-7 text-[#101820]/75">{service.detail}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {service.items.map((item) => (
-                    <span key={item} className="rounded-full border border-[#101820]/10 bg-[#fff4ea]/70 px-3 py-1.5 text-xs text-[#101820]/80">
+                    <span key={item} className="rounded-full border border-[#101820]/10 bg-white/70 px-3 py-1.5 text-xs text-[#101820]/80">
                       {item}
                     </span>
                   ))}

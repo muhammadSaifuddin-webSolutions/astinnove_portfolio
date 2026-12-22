@@ -17,7 +17,7 @@ export function WorksSlider() {
 
   return (
     <div className="space-y-4">
-      <article className="overflow-hidden rounded-[1.8rem] bg-card shadow-[0_12px_40px_rgba(74,38,22,0.08)]">
+      <article className="overflow-hidden rounded-[1.8rem] border border-black/10 bg-card shadow-[0_12px_40px_rgba(20,20,22,0.08)]">
         <div className="relative min-h-[280px] md:min-h-[420px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={work.image} alt={work.title} className="absolute inset-0 h-full w-full object-cover" />

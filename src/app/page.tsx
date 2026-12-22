@@ -30,7 +30,7 @@ export default function HomePage() {
         <div className="hero-shell wrap flex min-h-[420px] flex-col justify-end overflow-hidden px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/hero-abstract.jpg" alt="" className="hero-bg" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#f3d8c4]/90 via-[#f3d8c4]/40 to-[#f3d8c4]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/45 to-white/10" />
           <div className="relative max-w-3xl">
             <p className="badge">✦ Research-Driven Agency</p>
             <h1 className="section-title">
@@ -91,7 +91,7 @@ export default function HomePage() {
                   <linearGradient id="ideasImpactRing" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#f27222" />
                     <stop offset="55%" stopColor="#f58a45" />
-                    <stop offset="100%" stopColor="#f0c7ab" />
+                    <stop offset="100%" stopColor="#f6f6f7" />
                   </linearGradient>
                 </defs>
                 <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(242,114,34,0.12)" strokeWidth="22" />
@@ -141,7 +141,7 @@ export default function HomePage() {
             <h2 className="section-title">From Idea<br />to Production</h2>
           </div>
           <div className="flex gap-2">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-card">‹</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full border border-black/10 bg-card">‹</span>
             <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-btn-ink">›</span>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function HomePage() {
         <div className="wrap relative overflow-hidden rounded-[2rem] px-4 py-12 md:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/ui/contact-abstract.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[#f3d8c4]/35" />
+          <div className="absolute inset-0 bg-white/45" />
           <div className="relative grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="badge">• Contact</p>

@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3d8c4;
-  --bg-deep: #f0c7ab;
-  --paper: #fff4ea;
+  --bg: #ffffff;
+  --bg-deep: #f6f6f7;
+  --paper: #ffffff;
   --ink: #141416;
-  --muted: #7a6558;
-  --line: rgba(74, 38, 22, 0.1);
+  --muted: #6b6b73;
+  --line: rgba(20, 20, 22, 0.1);
   --accent: #f27222;
   --accent-soft: #f58a45;
-  --dark: #4a2616;
-  --card: #fff4ea;
-  --midnight: #4a2616;
+  --dark: #141416;
+  --card: #ffffff;
+  --midnight: #141416;
   --lime: #f27222;
   --white: #ffffff;
   --teal: #f27222;
   --btn: #f27222;
   --btn-ink: #101820;
-  --nav: #f8e6d6;
+  --nav: #ffffff;
 }
 
 @theme inline {
@@ -43,8 +43,7 @@ html {
 }
 
 body {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-inter), "Segoe UI", sans-serif;
 }
@@ -89,14 +88,14 @@ body {
 }
 
 .btn-secondary {
-  border: 1px solid rgba(16, 24, 32, 0.08);
-  background: #fff7f1;
+  border: 1px solid rgba(20, 20, 22, 0.1);
+  background: #ffffff;
   color: var(--btn-ink);
   box-shadow: none;
 }
 
 .btn-secondary:hover {
-  background: #ffffff;
+  background: #f6f6f7;
 }
 
 .btn-light {
@@ -109,7 +108,7 @@ body {
   background: var(--card);
   border-radius: 1.6rem;
   padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(74, 38, 22, 0.06);
+  box-shadow: 0 10px 30px rgba(20, 20, 22, 0.06);
 }
 
 .eyebrow,
@@ -118,7 +117,7 @@ body {
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.9rem;
-  border: 1px solid rgba(74, 38, 22, 0.1);
+  border: 1px solid rgba(20, 20, 22, 0.1);
   border-radius: 999px;
   background: var(--card);
   padding: 0.38rem 0.75rem;
@@ -144,7 +143,7 @@ body {
   overflow: hidden;
   min-height: min(86vh, 760px);
   border-radius: 2rem;
-  background: #f0c7ab;
+  background: #f6f6f7;
 }
 
 .hero-shell img.hero-bg {
@@ -233,7 +232,7 @@ body {
   line-height: 0.8;
   letter-spacing: -0.08em;
   font-weight: 700;
-  color: rgba(74, 38, 22, 0.12);
+  color: rgba(20, 20, 22, 0.08);
   text-align: center;
   user-select: none;
 }

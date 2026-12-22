@@ -37,7 +37,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={`relative rounded-[1.6rem] bg-card p-6 shadow-[0_16px_40px_rgba(74,38,22,0.1)] md:p-8 ${compact ? "" : ""}`} noValidate>
+    <form onSubmit={onSubmit} className={`relative rounded-[1.6rem] border border-black/10 bg-card p-6 shadow-[0_16px_40px_rgba(20,20,22,0.08)] md:p-8 ${compact ? "" : ""}`} noValidate>
       <h3 className="text-2xl font-semibold tracking-tight">Fill this form below</h3>
       {status && (
         <div
